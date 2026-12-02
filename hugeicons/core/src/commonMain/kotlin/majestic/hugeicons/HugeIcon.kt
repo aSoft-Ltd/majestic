@@ -34,11 +34,15 @@ fun HugeIcon(
     contentDescription: String? = null,
     modifier: Modifier = Modifier
 ) = Icon(
-    imageVector = vectorResource(style.resources().getValue(name.key)),
+    imageVector = vectorResource(name.resource(style)),
     contentDescription = contentDescription,
     tint = tint,
     modifier = modifier
 )
+
+fun HugeIconName.resource(
+    style: HugeIconStyle = HugeIconStyle.Stroke.Standard
+): DrawableResource = style.resources().getValue(key)
 
 private fun HugeIconStyle.resources(): Map<String, DrawableResource> = when (this) {
     is HugeIconStyle.Stroke -> when (this) {
