@@ -15,11 +15,14 @@ fun includeSubs(base: String, path: String = base, vararg subs: String) {
 
 rootProject.name = "majestic"
 
-includeSubs("majestic", ".", "theme", "table", "graphs", "drawers", "screen", "loaders", "overlays", "users", "payments", "shared","icons","layouts")
+includeSubs("majestic", ".", "theme", "table", "graphs", "drawers", "screen", "loaders", "overlays", "users", "payments", "shared", "layouts")
+
+include(":majestic-icons")
+project(":majestic-icons").projectDir = File("icons/assorted")
 includeSubs("majestic-input", "input", "core", "text", "color", "choice", "phone", "chrono", "button")
 includeSubs(
-    "majestic-hugeicons",
-    "hugeicons",
+    "majestic-icons-hugeicons",
+    "icons/hugeicons",
     "core",
     "stroke-standard",
     "stroke-rounded",
