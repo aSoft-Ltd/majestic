@@ -33,6 +33,9 @@ kotlin {
         namespace = "tz.co.asoft.majestic.icons"
         minSdk = 21 // because of the coil dependency has this as it's min sdk
         compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
+        androidResources {
+            enable = true
+        }
     }
 
     jvm {
