@@ -13,26 +13,24 @@ plugins {
 
 description = "The majestic design system implementation from asoft"
 
-android {
-    namespace = "tz.co.asoft.academia.majestic.input.button"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21 // because of the coil dependency has this as it's min sdk
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
+//android {
+//    namespace = "tz.co.asoft.academia.majestic.input.button"
+//    compileSdk = androidx.versions.compile.sdk.get().toInt()
+//    defaultConfig {
+//        minSdk = 21 // because of the coil dependency has this as it's min sdk
+//    }
+//
+//    compileOptions {
+//        sourceCompatibility = JavaVersion.VERSION_17
+//        targetCompatibility = JavaVersion.VERSION_17
+//    }
+//}
 
 kotlin {
-    androidTarget {
-        // compilations.all {
-        //    compileTaskProvider {
-        //        compilerOptions.jvmTarget = JvmTarget.JVM_17
-        //    }
-        // }
+    android {
+        namespace = "tz.co.asoft.academia.majestic.input.button"
+        minSdk = 21 // because of the coil dependency has this as it's min sdk
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
 
     jvm {
@@ -64,7 +62,7 @@ kotlin {
 
         commonTest.dependencies {
             implementation(libs.kommander.coroutines)
-            implementation(compose.uiTest)
+            implementation(kotlinz.compose.ui.test)
         }
 
         jvmTest.dependencies {

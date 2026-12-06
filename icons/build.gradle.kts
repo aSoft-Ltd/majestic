@@ -1,5 +1,3 @@
-
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     id("com.android.kotlin.multiplatform.library")
     kotlin("multiplatform")
@@ -12,18 +10,18 @@ plugins {
 
 description = "The icons module - Reusable icons across all projects"
 
-android {
-    namespace = "tz.co.asoft.majestic.icons"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21 // because of the coil dependency has this as it's min sdk
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
+//android {
+//    namespace = "tz.co.asoft.majestic.icons"
+//    compileSdk = androidx.versions.compile.sdk.get().toInt()
+//    defaultConfig {
+//        minSdk = 21 // because of the coil dependency has this as it's min sdk
+//    }
+//
+//    compileOptions {
+//        sourceCompatibility = JavaVersion.VERSION_17
+//        targetCompatibility = JavaVersion.VERSION_17
+//    }
+//}
 
 compose.resources {
     publicResClass = true
@@ -31,12 +29,10 @@ compose.resources {
 }
 
 kotlin {
-    androidTarget {
-        // compilations.all {
-        //    compileTaskProvider {
-        //        compilerOptions.jvmTarget = JvmTarget.JVM_17
-        //    }
-        // }
+    android {
+        namespace = "tz.co.asoft.majestic.icons"
+        minSdk = 21 // because of the coil dependency has this as it's min sdk
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
 
     jvm {
@@ -53,17 +49,17 @@ kotlin {
     iosTargets()
     sourceSets {
         commonMain.dependencies {
-            api(compose.runtime)
-            api(compose.foundation)
-            api(compose.material3)?.because("We need to access LocalContentColor")
-            api(compose.materialIconsExtended)?.because("We need default icons for table")
+            api(kotlinz.compose.runtime)
+            api(kotlinz.compose.foundation)
+            api(kotlinz.compose.material3)?.because("We need to access LocalContentColor")
+            api(kotlinz.compose.material.icons.extended)?.because("We need default icons for table")
             api(libs.nation.flags.compose)
-            api(compose.components.resources)
+            api(kotlinz.compose.resources)
         }
 
         commonTest.dependencies {
             implementation(libs.kommander.coroutines)
-            implementation(compose.uiTest)
+            implementation(kotlinz.compose.ui.test)
         }
 
         jvmTest.dependencies {

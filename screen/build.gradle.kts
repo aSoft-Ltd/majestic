@@ -14,19 +14,18 @@ plugins {
 
 description = "The majestic design system implementation from asoft"
 
-android {
-    namespace = "tz.co.asoft.academia.majestic.screen"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21 // because of the coil dependency has this as it's min sdk
-
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
+//android {
+//    namespace = "tz.co.asoft.academia.majestic.screen"
+//    compileSdk = androidx.versions.compile.sdk.get().toInt()
+//    defaultConfig {
+//        minSdk = 21 // because of the coil dependency has this as it's min sdk
+//    }
+//
+//    compileOptions {
+//        sourceCompatibility = JavaVersion.VERSION_17
+//        targetCompatibility = JavaVersion.VERSION_17
+//    }
+//}
 
 kotlin {
     applyHierarchyTemplate {
@@ -44,12 +43,10 @@ kotlin {
         }
     }
 
-    androidTarget {
-        // compilations.all {
-        //    compileTaskProvider {
-        //        compilerOptions.jvmTarget = JvmTarget.JVM_17
-        //    }
-        // }
+    android {
+        namespace = "tz.co.asoft.academia.majestic.screen"
+        minSdk = 21 // because of the coil dependency has this as it's min sdk
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
 
     jvm {
@@ -71,8 +68,8 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(compose.runtime)
-            api(compose.foundation)
+            api(kotlinz.compose.runtime)
+            api(kotlinz.compose.foundation)
             api(kotlinx.serialization.core)
             api(kotlinx.coroutines.core)?.because("We need to setup the supervisor job for a http polling connection")
             api(ktor.client.core)?.because("We need the HttpConnectionVerifier to make http calls to verify the connection")

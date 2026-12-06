@@ -13,27 +13,25 @@ plugins {
 
 description = "The majestic design system implementation from asoft"
 
-android {
-    namespace = "tz.co.asoft.academia.majestic.input.core"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21 // because of the coil dependency has this as it's min sdk
-
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
+//android {
+//    namespace = "tz.co.asoft.academia.majestic.input.core"
+//    compileSdk = androidx.versions.compile.sdk.get().toInt()
+//    defaultConfig {
+//        minSdk = 21 // because of the coil dependency has this as it's min sdk
+//
+//    }
+//
+//    compileOptions {
+//        sourceCompatibility = JavaVersion.VERSION_17
+//        targetCompatibility = JavaVersion.VERSION_17
+//    }
+//}
 
 kotlin {
-    androidTarget {
-        // compilations.all {
-        //    compileTaskProvider {
-        //        compilerOptions.jvmTarget = JvmTarget.JVM_17
-        //    }
-        // }
+    android {
+        namespace = "tz.co.asoft.academia.majestic.input.core"
+        minSdk = 21 // because of the coil dependency has this as it's min sdk
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
 
     jvm {
@@ -58,10 +56,10 @@ kotlin {
             api(libs.nation.flags.compose)
             api(projects.majesticTheme)
             api(projects.majesticScreen)
-            api(compose.runtime)
-            api(compose.foundation)
-            api(compose.material3)
-            api(compose.materialIconsExtended)
+            api(kotlinz.compose.runtime)
+            api(kotlinz.compose.foundation)
+            api(kotlinz.compose.material3)
+            api(kotlinz.compose.material.icons.extended)
             api(libs.cinematic.live.compose)
             api(kotlinx.coroutines.core)
             api(libs.symphony.input.core)?.because("We need fields and forms")
@@ -73,12 +71,12 @@ kotlin {
 //            implementation(libs.krono.kotlinx)
 //            implementation(coil.compose)
 //            implementation(coil.network.ktor)
-            api(compose.components.resources)
+            api(kotlinz.compose.resources)
         }
 
         commonTest.dependencies {
             implementation(libs.kommander.coroutines)
-            implementation(compose.uiTest)
+            implementation(kotlinz.compose.ui.test)
         }
 
         androidMain.dependencies {

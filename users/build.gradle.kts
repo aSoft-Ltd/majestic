@@ -12,26 +12,24 @@ plugins {
 
 description = "The users module"
 
-android {
-    namespace = "tz.co.asoft.academia.majestic.users"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21 // because of the coil dependency has this as it's min sdk
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
+//android {
+//    namespace = "tz.co.asoft.academia.majestic.users"
+//    compileSdk = androidx.versions.compile.sdk.get().toInt()
+//    defaultConfig {
+//        minSdk = 21 // because of the coil dependency has this as it's min sdk
+//    }
+//
+//    compileOptions {
+//        sourceCompatibility = JavaVersion.VERSION_17
+//        targetCompatibility = JavaVersion.VERSION_17
+//    }
+//}
 
 kotlin {
-    androidTarget {
-        // compilations.all {
-        //    compileTaskProvider {
-        //        compilerOptions.jvmTarget = JvmTarget.JVM_17
-        //    }
-        // }
+    android {
+        namespace = "tz.co.asoft.academia.majestic.users"
+        minSdk = 21 // because of the coil dependency has this as it's min sdk
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
 
     jvm {
@@ -49,15 +47,15 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(compose.runtime)
-            api(compose.foundation)
-            api(compose.material3)?.because("We need to access LocalContentColor")
-            api(compose.materialIconsExtended)?.because("We need default icons for table")
+            api(kotlinz.compose.runtime)
+            api(kotlinz.compose.foundation)
+            api(kotlinz.compose.material3)?.because("We need to access LocalContentColor")
+            api(kotlinz.compose.material.icons.extended)?.because("We need default icons for table")
             api(libs.symphony.table)?.because("We need a table manager of some sorts")
             api(libs.cinematic.live.compose)?.because("We need to watchAsState")
             api(projects.majesticTheme)?.because("We need an instance of ColorPair")
             api(projects.majesticScreen)?.because("We need access to NoRippleInteractionSource")
-            api(compose.materialIconsExtended)
+            api(kotlinz.compose.material.icons.extended)
             api(libs.kiota.file.manager.core)
             api(projects.majesticInputCore)
             api(projects.majesticInputText)
@@ -86,12 +84,12 @@ kotlin {
             api(kotlinx.datetime)?.because("Required for date time picker")
             implementation(libs.cinematic.live.compose)
             implementation(kotlinx.coroutines.core)
-            implementation(compose.components.resources)
+            implementation(kotlinz.compose.resources)
         }
 
         commonTest.dependencies {
             implementation(libs.kommander.coroutines)
-            implementation(compose.uiTest)
+            implementation(kotlinz.compose.ui.test)
         }
 
         jvmTest.dependencies {

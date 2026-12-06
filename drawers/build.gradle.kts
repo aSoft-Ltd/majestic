@@ -25,7 +25,10 @@ description = "Different drawers that can be used"
 //}
 
 kotlin {
-    androidLibrary {
+    android {
+        namespace = "tz.co.asoft.academia.majestic.drawers"
+        minSdk = 21
+
         compileSdk {
             version = release(androidx.versions.compile.sdk.get().toInt())
         }
@@ -54,10 +57,10 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.majesticScreen)
-            api(compose.runtime)
-            api(compose.foundation)
-            api(compose.material3)?.because("We need to provide icons for default Navigation drawer header")
-            api(compose.materialIconsExtended)?.because("We need to provide icons for default Navigation drawer header")
+            api(kotlinz.compose.runtime)
+            api(kotlinz.compose.foundation)
+            api(kotlinz.compose.material3)?.because("We need to provide icons for default Navigation drawer header")
+            api(kotlinz.compose.material.icons.extended)?.because("We need to provide icons for default Navigation drawer header")
         }
     }
 }
