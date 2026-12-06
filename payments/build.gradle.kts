@@ -1,9 +1,7 @@
-@file:OptIn(ExperimentalComposeLibrary::class)
 
-import org.jetbrains.compose.ExperimentalComposeLibrary
 
 plugins {
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
     kotlin("multiplatform")
     id("org.jetbrains.compose")
     kotlin("plugin.compose")
@@ -33,7 +31,7 @@ kotlin {
             useJUnitPlatform()
         }
     }
-//    js(IR) {
+//    js {
 //        browser()
 //        nodejs()
 //    }
