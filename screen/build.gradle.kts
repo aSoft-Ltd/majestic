@@ -1,4 +1,5 @@
 
+import com.android.build.api.withAndroid
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
 
 
@@ -31,7 +32,7 @@ kotlin {
     applyHierarchyTemplate {
         sourceSetTrees(KotlinSourceSetTree.main, KotlinSourceSetTree.test)
         common {
-            withAndroidTarget()
+            withAndroid()
             group("skiko") {
                 withJvm()
                 withJs()
@@ -77,6 +78,8 @@ kotlin {
         }
 
         androidMain.dependencies {
+            implementation(kotlinz.compose.runtime)
+            implementation(kotlinz.compose.ui.core)
             implementation("androidx.window:window:1.3.0")?.because("We need WindowMetricsCalculator for modern screen size calculation")
         }
 
