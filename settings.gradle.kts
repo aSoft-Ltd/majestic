@@ -15,7 +15,7 @@ fun includeSubs(base: String, path: String = base, vararg subs: String) {
 
 rootProject.name = "majestic"
 
-includeSubs("majestic", ".", "theme", "table", "graphs", "drawers", "screen", "loaders", "overlays", "users", "payments", "shared", "layouts")
+includeSubs("majestic", ".", "theme", "table", "graphs", "drawers", "screen", "loaders", "overlays", "users", "payments", "shared", "layouts", "sizes")
 
 include(":majestic-icons")
 project(":majestic-icons").projectDir = File("icons/assorted")

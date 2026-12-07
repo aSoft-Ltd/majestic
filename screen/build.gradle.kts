@@ -1,11 +1,10 @@
-@file:OptIn(ExperimentalComposeLibrary::class)
 
-import org.jetbrains.compose.ExperimentalComposeLibrary
+import com.android.build.api.withAndroid
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
 
 
 plugins {
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
     kotlin("multiplatform")
     kotlin("plugin.serialization")
     id("org.jetbrains.compose")
@@ -16,25 +15,24 @@ plugins {
 
 description = "The majestic design system implementation from asoft"
 
-android {
-    namespace = "tz.co.asoft.academia.majestic.screen"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21 // because of the coil dependency has this as it's min sdk
-
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
+//android {
+//    namespace = "tz.co.asoft.academia.majestic.screen"
+//    compileSdk = androidx.versions.compile.sdk.get().toInt()
+//    defaultConfig {
+//        minSdk = 21 // because of the coil dependency has this as it's min sdk
+//    }
+//
+//    compileOptions {
+//        sourceCompatibility = JavaVersion.VERSION_17
+//        targetCompatibility = JavaVersion.VERSION_17
+//    }
+//}
 
 kotlin {
     applyHierarchyTemplate {
         sourceSetTrees(KotlinSourceSetTree.main, KotlinSourceSetTree.test)
         common {
-            withAndroidTarget()
+            withAndroid()
             group("skiko") {
                 withJvm()
                 withJs()
@@ -46,12 +44,10 @@ kotlin {
         }
     }
 
-    androidTarget {
-        // compilations.all {
-        //    compileTaskProvider {
-        //        compilerOptions.jvmTarget = JvmTarget.JVM_17
-        //    }
-        // }
+    android {
+        namespace = "tz.co.asoft.academia.majestic.screen"
+        minSdk = 21 // because of the coil dependency has this as it's min sdk
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
 
     jvm {
@@ -59,7 +55,7 @@ kotlin {
             useJUnitPlatform()
         }
     }
-    js(IR) {
+    js {
         browser()
         nodejs()
     }
@@ -73,8 +69,8 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(compose.runtime)
-            api(compose.foundation)
+            api(kotlinz.compose.runtime)
+            api(kotlinz.compose.foundation)
             api(kotlinx.serialization.core)
             api(kotlinx.coroutines.core)?.because("We need to setup the supervisor job for a http polling connection")
             api(ktor.client.core)?.because("We need the HttpConnectionVerifier to make http calls to verify the connection")
@@ -82,6 +78,8 @@ kotlin {
         }
 
         androidMain.dependencies {
+            implementation(kotlinz.compose.runtime)
+            implementation(kotlinz.compose.ui.core)
             implementation("androidx.window:window:1.3.0")?.because("We need WindowMetricsCalculator for modern screen size calculation")
         }
 
