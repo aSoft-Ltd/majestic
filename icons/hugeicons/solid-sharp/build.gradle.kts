@@ -1,5 +1,5 @@
 plugins {
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
     kotlin("multiplatform")
     id("org.jetbrains.compose")
     kotlin("plugin.compose")
@@ -8,33 +8,27 @@ plugins {
 
 description = "Hugeicons solid-sharp icons"
 
-android {
-    namespace = "tz.co.asoft.majestic.hugeicons.solid.sharp"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
-
 compose.resources {
     publicResClass = true
     packageOfResClass = "majestic.hugeicons.solid.sharp"
 }
 
 kotlin {
-    androidTarget()
+    android {
+        namespace = "tz.co.asoft.majestic.hugeicons.solid.sharp"
+        minSdk = 21
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
+        androidResources {
+            enable = true
+        }
+    }
     jvm()
     wasmJs { browser() }
     iosTargets()
     sourceSets {
         commonMain.dependencies {
-            api(compose.runtime)
-            api(compose.components.resources)
+            api(kotlinz.compose.runtime)
+            api(kotlinz.compose.resources)
         }
     }
 }
