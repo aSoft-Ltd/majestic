@@ -60,6 +60,7 @@ kotlin {
             api(projects.majesticIcons)
             api(projects.majesticTheme)?.because("We need an instance of ColorPair")
             api(projects.majesticScreen)?.because("We need access to NoRippleInteractionSource")
+            api(projects.majesticTokens)?.because("We need design tokens for sizes, spacing and colors")
             api(compose.materialIconsExtended)
             api(libs.kiota.file.manager.core)
             api(projects.majesticInputCore)
