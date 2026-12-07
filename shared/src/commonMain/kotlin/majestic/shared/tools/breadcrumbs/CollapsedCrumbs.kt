@@ -7,35 +7,32 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import composex.screen.orientation.ScreenOrientation
 import majestic.dropdown.DropdownColors
-import majestic.tokens.Token
+import majestic.sizes.Sizes
 
 @Composable
 internal fun CollapsedCrumbs(
-    onClick: (Crumb) -> Unit,
     items: List<Crumb>,
     hidden: Int,
     color: Color,
     menuColors: DropdownColors,
-    token: Token,
+    sizes: Sizes,
     orientation: ScreenOrientation,
     modifier: Modifier = Modifier
 ) = Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-    val fontSize = token.text().small(orientation)
-    val dimmed = color.copy(alpha = token.alpha().half())
+    val fontSize = sizes.text(orientation).sm()
+    val dimmed = color.copy(alpha = sizes.alpha().lg())
     for ((index, item) in items.withIndex()) {
         if (index in 2..hidden) continue
         when {
             index == 1 && hidden > 0 -> CrumbMenu(
-                onClick = onClick,
                 hidden = items.subList(1, hidden + 1),
                 color = color,
                 colors = menuColors,
-                token = token,
+                sizes = sizes,
                 orientation = orientation
             )
 
             else -> CrumbLabel(
-                onClick = onClick,
                 crumb = item,
                 fontSize = fontSize,
                 color = color,

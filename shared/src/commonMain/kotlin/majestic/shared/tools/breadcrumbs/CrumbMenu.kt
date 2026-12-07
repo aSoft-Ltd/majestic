@@ -7,18 +7,17 @@ import majestic.dropdown.DropdownColors
 import majestic.dropdown.DropdownItem
 import majestic.dropdown.anchoredDropdown.AnchoredDropdown
 import majestic.dropdown.anchoredDropdown.DropdownAlignment
-import majestic.tokens.Token
+import majestic.sizes.Sizes
 
 @Composable
 internal fun CrumbMenu(
-    onClick: (Crumb) -> Unit,
     hidden: List<Crumb>,
     color: Color,
     colors: DropdownColors,
-    token: Token,
+    sizes: Sizes,
     orientation: ScreenOrientation
 ) = AnchoredDropdown(
-    onAction = onClick,
+    onAction = { crumb -> crumb.onClick() },
     items = hidden.map { DropdownItem(value = it, label = it.label) },
     colors = colors,
     popupAlignment = DropdownAlignment.Start
@@ -27,7 +26,7 @@ internal fun CrumbMenu(
         onToggle = onToggle,
         expanded = expanded,
         color = color,
-        token = token,
+        sizes = sizes,
         orientation = orientation
     )
 }

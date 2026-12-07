@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.sp
 import composex.screen.orientation.ScreenOrientation
 import majestic.dropdown.DropdownColors
-import majestic.tokens.Token
+import majestic.sizes.Sizes
 
 @Composable
 fun Breadcrumb(
@@ -28,43 +28,18 @@ fun Breadcrumb(
 
 @Composable
 fun Breadcrumb(
-    color: Color,
-    items: List<Crumb>,
-    onClick: (Crumb) -> Unit,
-    modifier: Modifier = Modifier
-) = Breadcrumb(
-    color = color,
-    items = items.mapIndexed { index, item ->
-        {
-            CrumbLabel(
-                onClick = onClick,
-                crumb = item,
-                fontSize = 14.sp,
-                color = color,
-                dimmed = color.copy(alpha = 0.5f),
-                current = index == items.lastIndex
-            )
-        }
-    },
-    modifier = modifier
-)
-
-@Composable
-fun Breadcrumb(
-    onClick: (Crumb) -> Unit,
     items: List<Crumb>,
     color: Color,
     menuColors: DropdownColors,
-    token: Token,
+    sizes: Sizes,
     orientation: ScreenOrientation,
     modifier: Modifier = Modifier
 ) = SubcomposeLayout(modifier = modifier) { constraints ->
     val loose = Constraints()
-    val fontSize = token.text().small(orientation)
+    val fontSize = sizes.text(orientation).sm()
     val crumbs = items.mapIndexed { index, item ->
         subcompose(index) {
             CrumbLabel(
-                onClick = onClick,
                 crumb = item,
                 fontSize = fontSize,
                 color = color,
@@ -79,11 +54,10 @@ fun Breadcrumb(
         .width
     val more = subcompose("more") {
         CrumbMenu(
-            onClick = onClick,
             hidden = emptyList(),
             color = color,
             colors = menuColors,
-            token = token,
+            sizes = sizes,
             orientation = orientation
         )
     }.first().measure(loose).width
@@ -95,12 +69,11 @@ fun Breadcrumb(
     )
     val row = subcompose("row") {
         CollapsedCrumbs(
-            onClick = onClick,
             items = items,
             hidden = hidden,
             color = color,
             menuColors = menuColors,
-            token = token,
+            sizes = sizes,
             orientation = orientation
         )
     }.first().measure(constraints.copy(minWidth = 0))

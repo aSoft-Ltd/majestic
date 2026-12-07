@@ -21,7 +21,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import composex.screen.orientation.ScreenOrientation
 import majestic.icons.Res
 import majestic.icons.ic_more_horizontal
-import majestic.tokens.Token
+import majestic.sizes.Sizes
 import majestic.tooling.onClick
 import org.jetbrains.compose.resources.vectorResource
 
@@ -30,7 +30,7 @@ internal fun CrumbMenuTrigger(
     onToggle: () -> Unit,
     expanded: Boolean,
     color: Color,
-    token: Token,
+    sizes: Sizes,
     orientation: ScreenOrientation
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -42,19 +42,19 @@ internal fun CrumbMenuTrigger(
     Icon(
         imageVector = vectorResource(Res.drawable.ic_more_horizontal),
         contentDescription = null,
-        tint = color.copy(alpha = token.alpha().half() * (1 + progress)),
+        tint = color.copy(alpha = sizes.alpha().lg() * (1 + progress)),
         modifier = Modifier
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
             .onClick(onToggle)
             .background(
-                color = color.copy(alpha = token.alpha().subtle() * progress),
-                shape = RoundedCornerShape(token.radius().small(orientation))
+                color = color.copy(alpha = sizes.alpha().xxs() * progress),
+                shape = RoundedCornerShape(sizes.radius(orientation).sm())
             )
             .padding(
-                horizontal = token.spacing().xSmall(orientation),
-                vertical = token.spacing().xxSmall(orientation)
+                horizontal = sizes.gap(orientation).xs(),
+                vertical = sizes.gap(orientation).xxs()
             )
-            .size(token.icon().small(orientation))
+            .size(sizes.icon(orientation).sm())
     )
 }

@@ -18,14 +18,13 @@ import majestic.tooling.onClick
 
 @Composable
 internal fun CrumbLabel(
-    onClick: (Crumb) -> Unit,
     crumb: Crumb,
     fontSize: TextUnit,
     color: Color,
     dimmed: Color,
     current: Boolean
 ) {
-    val interaction = remember(crumb.url) { MutableInteractionSource() }
+    val interaction = remember(crumb) { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     Text(
         text = crumb.label,
@@ -37,6 +36,6 @@ internal fun CrumbLabel(
         modifier = Modifier
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
-            .onClick { onClick(crumb) }
+            .onClick(crumb.onClick)
     )
 }
