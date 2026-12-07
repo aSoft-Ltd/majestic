@@ -8,11 +8,11 @@ plugins {
     alias(kotlinz.plugins.dokka)
 }
 
-description = "The majestic design tokens: text, spacing, radius, icon size and alpha"
+description = "The majestic sizes: text, gap, radius, icon size and alpha"
 
 kotlin {
     android {
-        namespace = "tz.co.asoft.academia.majestic.tokens"
+        namespace = "tz.co.asoft.academia.majestic.sizes"
         minSdk = 21
         compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
@@ -37,8 +37,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(kotlinz.compose.ui.core)
-            api(projects.majesticScreen)?.because("Token values depend on the ScreenOrientation")
-            api(projects.majesticTheme)?.because("Palette colours depend on the light or dark theme")
+            api(projects.majesticScreen)?.because("Sizes depend on the ScreenOrientation")
         }
 
         commonTest.dependencies {
