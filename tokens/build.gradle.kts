@@ -1,10 +1,5 @@
-@file:OptIn(ExperimentalComposeLibrary::class)
-
-import org.jetbrains.compose.ExperimentalComposeLibrary
-
-
 plugins {
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
     kotlin("multiplatform")
     kotlin("plugin.serialization")
     id("org.jetbrains.compose")
@@ -15,26 +10,11 @@ plugins {
 
 description = "The majestic design tokens: text, spacing, radius, icon size and alpha"
 
-android {
-    namespace = "tz.co.asoft.academia.majestic.tokens"
-    compileSdk = androidx.versions.compile.sdk.get().toInt()
-    defaultConfig {
-        minSdk = 21 // because of the coil dependency has this as it's min sdk
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
-
 kotlin {
-    androidTarget {
-        // compilations.all {
-        //    compileTaskProvider {
-        //        compilerOptions.jvmTarget = JvmTarget.JVM_17
-        //    }
-        // }
+    android {
+        namespace = "tz.co.asoft.academia.majestic.tokens"
+        minSdk = 21
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
     }
 
     jvm {
@@ -42,7 +22,7 @@ kotlin {
             useJUnitPlatform()
         }
     }
-    js(IR) {
+    js {
         browser()
         nodejs()
     }
@@ -56,8 +36,9 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(compose.ui)
+            api(kotlinz.compose.ui.core)
             api(projects.majesticScreen)?.because("Token values depend on the ScreenOrientation")
+            api(projects.majesticTheme)?.because("Palette colours depend on the light or dark theme")
         }
 
         commonTest.dependencies {

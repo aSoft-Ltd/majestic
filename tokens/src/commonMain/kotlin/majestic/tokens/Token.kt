@@ -1,12 +1,12 @@
 package majestic.tokens
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import composex.screen.orientation.Landscape
 import composex.screen.orientation.ScreenOrientation
+import majestic.Dark
+import majestic.Nature
 
 class Token {
     private val text by lazy { Text() }
@@ -108,51 +108,52 @@ class Token {
         fun medium() = 0.6f
 
         fun strong() = 0.8f
+
+        fun opaque() = 1.0f
     }
 
     class Palette {
-        fun amber() = Color(0xFFFF9800)
+        fun amber(theme: Nature) = theme.pick(light = Color(0xFFD17D00), dark = Color(0xFFFF9800))
 
-        fun blue() = Color(0xFF3899E8)
+        fun blue(theme: Nature) = theme.pick(light = Color(0xFF2F94E7), dark = Color(0xFF3899E8))
 
-        fun bronze() = Color(0xFFD48E29)
+        fun bronze(theme: Nature) = theme.pick(light = Color(0xFFC38326), dark = Color(0xFFD48E29))
 
-        fun brown() = Color(0xFF8D6E63)
+        fun brown(theme: Nature) = theme.pick(light = Color(0xFF8D6E63), dark = Color(0xFF8D6E63))
 
-        fun cyan() = Color(0xFF26C6DA)
+        fun cyan(theme: Nature) = theme.pick(light = Color(0xFF1E9FAF), dark = Color(0xFF26C6DA))
 
-        fun darkTeal() = Color(0xFF26A69A)
+        fun darkTeal(theme: Nature) = theme.pick(light = Color(0xFF25A296), dark = Color(0xFF26A69A))
 
-        fun gold() = Color(0xFFD6B242)
+        fun gold(theme: Nature) = theme.pick(light = Color(0xFFAB8B25), dark = Color(0xFFD6B242))
 
-        fun green() = Color(0xFF66BB6A)
+        fun green(theme: Nature) = theme.pick(light = Color(0xFF48A14C), dark = Color(0xFF66BB6A))
 
-        fun indigo() = Color(0xFF5C6BC0)
+        fun indigo(theme: Nature) = theme.pick(light = Color(0xFF5C6BC0), dark = Color(0xFF5C6BC0))
 
-        fun leaf() = Color(0xFF46C362)
+        fun leaf(theme: Nature) = theme.pick(light = Color(0xFF36A54F), dark = Color(0xFF46C362))
 
-        fun lightBlue() = Color(0xFF42A5F5)
+        fun lightBlue(theme: Nature) = theme.pick(light = Color(0xFF2095F3), dark = Color(0xFF42A5F5))
 
-        fun lightGreen() = Color(0xFF81C784)
+        fun lightGreen(theme: Nature) = theme.pick(light = Color(0xFF49A44D), dark = Color(0xFF81C784))
 
-        fun orange() = Color(0xFFFFA726)
+        fun orange(theme: Nature) = theme.pick(light = Color(0xFFCE7B00), dark = Color(0xFFFFA726))
 
-        fun pink() = Color(0xFFEC407A)
+        fun pink(theme: Nature) = theme.pick(light = Color(0xFFEC407A), dark = Color(0xFFEC407A))
 
-        fun purple() = Color(0xFF9575CD)
+        fun purple(theme: Nature) = theme.pick(light = Color(0xFF9575CD), dark = Color(0xFF9575CD))
 
-        fun red() = Color(0xFFEF5350)
+        fun red(theme: Nature) = theme.pick(light = Color(0xFFEF5350), dark = Color(0xFFEF5350))
 
-        fun sky() = Color(0xFF30C0F9)
+        fun sky(theme: Nature) = theme.pick(light = Color(0xFF069BD6), dark = Color(0xFF30C0F9))
 
-        fun slate() = Color(0xFF78909C)
+        fun slate(theme: Nature) = theme.pick(light = Color(0xFF78909C), dark = Color(0xFF78909C))
 
-        fun teal() = Color(0xFF4DB6AC)
+        fun teal(theme: Nature) = theme.pick(light = Color(0xFF419E95), dark = Color(0xFF4DB6AC))
     }
 }
 
-private fun ScreenOrientation.pick(landscape: Dp, portrait: Dp) =
-    if (this is Landscape) landscape else portrait
+private fun <R> ScreenOrientation.pick(landscape: R, portrait: R) = if (this is Landscape) landscape
+else portrait
 
-private fun ScreenOrientation.pick(landscape: TextUnit, portrait: TextUnit) =
-    if (this is Landscape) landscape else portrait
+private fun <R> Nature.pick(light: R, dark: R) = if (this is Dark) dark else light
