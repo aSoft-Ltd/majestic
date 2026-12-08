@@ -30,6 +30,27 @@ fun Breadcrumb(
 fun Breadcrumb(
     items: List<Crumb>,
     color: Color,
+    modifier: Modifier = Modifier
+) = Row(modifier = modifier) {
+    for ((index, item) in items.withIndex()) {
+        CrumbLabel(
+            crumb = item,
+            fontSize = 14.sp,
+            color = color,
+            dimmed = color.copy(alpha = 0.5f),
+            current = index == items.lastIndex
+        )
+        if (index < items.lastIndex) CrumbSeparator(
+            fontSize = 14.sp,
+            color = if (index == items.lastIndex - 1) color else color.copy(alpha = 0.5f)
+        )
+    }
+}
+
+@Composable
+fun Breadcrumb(
+    items: List<Crumb>,
+    color: Color,
     menuColors: DropdownColors,
     sizes: Sizes,
     orientation: ScreenOrientation,
