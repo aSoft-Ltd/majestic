@@ -18,3 +18,7 @@ fun Modifier.onClick(indication: Indication? = null, enabled: Boolean = true, ca
     enabled = enabled,
     onClick = callback
 )
+
+fun Modifier.onCondition(condition: Boolean, modification: Modifier.() -> Modifier): Modifier {
+    return then(if(condition) Modifier.modification() else Modifier)
+}
