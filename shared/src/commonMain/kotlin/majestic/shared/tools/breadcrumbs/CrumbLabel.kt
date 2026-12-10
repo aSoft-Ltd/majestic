@@ -33,9 +33,12 @@ internal fun CrumbLabel(
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         color = if (current || hovered) color else dimmed,
-        modifier = Modifier
-            .hoverable(interaction)
-            .pointerHoverIcon(PointerIcon.Hand)
-            .onClick(crumb.onClick)
+        modifier = when (val onClick = crumb.onClick) {
+            null -> Modifier
+            else -> Modifier
+                .hoverable(interaction)
+                .pointerHoverIcon(PointerIcon.Hand)
+                .onClick(onClick)
+        }
     )
 }

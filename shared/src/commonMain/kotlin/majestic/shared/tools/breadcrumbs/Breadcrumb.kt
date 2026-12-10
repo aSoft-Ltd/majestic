@@ -82,7 +82,7 @@ fun Breadcrumb(
             orientation = orientation
         )
     }.first().measure(loose).width
-    val hidden = hiddenCount(
+    val hidden = hiddenRange(
         crumbs = crumbs,
         separator = separator,
         more = more,
@@ -101,11 +101,13 @@ fun Breadcrumb(
     layout(width = row.width, height = row.height) { row.place(x = 0, y = 0) }
 }
 
-private fun hiddenCount(crumbs: List<Int>, separator: Int, more: Int, max: Int): Int {
-    if (crumbs.size < 3 || crumbs.sum() + separator * crumbs.lastIndex <= max) return 0
-    for (hidden in 1 until crumbs.lastIndex) {
-        val shown = crumbs.first() + crumbs.drop(hidden + 1).sum()
-        if (shown + more + separator * (crumbs.size - hidden) <= max) return hidden
+private fun hiddenRange(crumbs: List<Int>, separator: Int, more: Int, max: Int): IntRange {
+    val full = crumbs.sum() + separator * crumbs.lastIndex
+    if (crumbs.size < 3 || full <= max) return IntRange.EMPTY
+    for (lead in 2 downTo 1) for (end in lead until crumbs.lastIndex) {
+        val hidden = lead..end
+        val shown = crumbs.filterIndexed { index, _ -> index !in hidden }.sum()
+        if (shown + more + separator * (crumbs.size - hidden.count()) <= max) return hidden
     }
-    return crumbs.lastIndex - 1
+    return 1 until crumbs.lastIndex
 }

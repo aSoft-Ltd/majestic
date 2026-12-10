@@ -17,7 +17,7 @@ internal fun CrumbMenu(
     sizes: Sizes,
     orientation: ScreenOrientation
 ) = AnchoredDropdown(
-    onAction = { crumb -> crumb.onClick() },
+    onAction = { crumb -> crumb.onClick?.invoke() },
     items = hidden.map { DropdownItem(value = it, label = it.label) },
     colors = colors,
     popupAlignment = DropdownAlignment.Start

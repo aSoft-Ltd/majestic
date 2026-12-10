@@ -12,7 +12,7 @@ import majestic.sizes.Sizes
 @Composable
 internal fun CollapsedCrumbs(
     items: List<Crumb>,
-    hidden: Int,
+    hidden: IntRange,
     color: Color,
     menuColors: DropdownColors,
     sizes: Sizes,
@@ -22,10 +22,10 @@ internal fun CollapsedCrumbs(
     val fontSize = sizes.text(orientation).sm()
     val dimmed = color.copy(alpha = sizes.alpha().lg())
     for ((index, item) in items.withIndex()) {
-        if (index in 2..hidden) continue
+        if (index in hidden && index > hidden.first) continue
         when {
-            index == 1 && hidden > 0 -> CrumbMenu(
-                hidden = items.subList(1, hidden + 1),
+            index in hidden -> CrumbMenu(
+                hidden = items.slice(hidden),
                 color = color,
                 colors = menuColors,
                 sizes = sizes,
