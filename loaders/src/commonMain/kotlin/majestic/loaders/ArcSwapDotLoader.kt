@@ -22,6 +22,9 @@ import androidx.compose.ui.util.lerp
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.sin
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 private fun arcXYConstHeight(
     x0: Float,
@@ -41,9 +44,9 @@ fun ArcSwapDotLoader(
     dotColor: Color = Color(0xFF0D0D0D),
     dotSize: Dp = 5.dp,
     gap: Dp = 4.dp,
-    durationMillis: Int = 1000,
+    duration: Duration = 520.milliseconds,
     arcHeightMultiplier: Float = 1.0f,
-    pauseMillis: Long = 1000
+    pause: Duration = duration
 ) {
     val widthDp = dotSize * 3 + gap * 2
     val stepDp = dotSize + gap
@@ -62,10 +65,10 @@ fun ArcSwapDotLoader(
     var slotToDot by remember { mutableStateOf(intArrayOf(0, 1, 2)) }
     val p = remember { Animatable(0f) }
 
-    LaunchedEffect(pauseMillis, durationMillis, arcHeightMultiplier, dotSize, gap) {
+    LaunchedEffect(pause, duration, arcHeightMultiplier, dotSize, gap) {
         while (true) {
-            p.animateTo(1f, animationSpec = tween(durationMillis, easing = LinearEasing))
-            delay(pauseMillis)
+            p.animateTo(1f, animationSpec = tween(duration.inWholeMilliseconds.toInt(), easing = LinearEasing))
+            delay(pause)
             p.snapTo(0f)
             slotToDot = intArrayOf(slotToDot[1], slotToDot[2], slotToDot[0])
         }
@@ -74,7 +77,7 @@ fun ArcSwapDotLoader(
     Canvas(modifier = modifier.width(widthDp).height(heightDp)) {
         for (dotId in 0..2) {
             val startSlot = slotToDot.indexOf(dotId)
-            val (x0, x1, isArc) = when (startSlot) {
+            val [x0, x1, isArc] = when (startSlot) {
                 0 -> Triple(slotX[0], slotX[2], true)
                 1 -> Triple(slotX[1], slotX[0], false)
                 else -> Triple(slotX[2], slotX[1], false)

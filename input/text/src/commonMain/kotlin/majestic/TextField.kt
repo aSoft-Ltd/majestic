@@ -106,7 +106,7 @@ fun TextField(
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth().testTag(field.name),
             value = state.output ?: "",
-            leadingIcon = { leadingIcon },
+            leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
             singleLine = singleLine,
             maxLines = maxLines,
