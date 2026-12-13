@@ -10,6 +10,11 @@ sealed interface ThemeColor : Nature {
             is DarkThemeColor -> DarkMode
         }
 
+    fun palette(): Palette = when (this) {
+        is LightThemeColor -> LightPalette
+        is DarkThemeColor -> DarkPalette
+    }
+
     fun dominant(pack: ColorPack): ThemeColor = when (this) {
         is LightThemeColor -> copy(dominant = pack)
         is DarkThemeColor -> copy(dominant = pack)
