@@ -14,7 +14,10 @@ private data class BreadcrumbItem(val label: String, val url: String)
 
 @Deprecated(
     message = "Use Breadcrumb with items instead",
-    replaceWith = ReplaceWith("Breadcrumb(color, items, onClick, modifier)", "majestic.shared.tools.breadcrumbs.Breadcrumb")
+    replaceWith = ReplaceWith(
+        "Breadcrumb(items, color, menuColors, sizes, orientation, modifier)",
+        "majestic.shared.tools.breadcrumbs.Breadcrumb"
+    )
 )
 @Composable
 fun Breadcrumbs(
