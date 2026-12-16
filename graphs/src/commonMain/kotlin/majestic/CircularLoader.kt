@@ -8,14 +8,17 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * A rotating loader component that shows an animated circular progress with
@@ -66,4 +69,29 @@ fun CircularLoader(
             startAngle = startAngle
         )
     }
+}
+
+@Composable
+fun CircularLoader(
+    modifier: Modifier = Modifier,
+    strokeWidth: Dp = 8.dp,
+    arcLength: Float = 45f,
+    color: ColorPair = ColorPair(
+        background = Color.Black.copy(alpha = 0.2f),
+        foreground = Color.White
+    ),
+    duration: Duration = 1500.milliseconds,
+    message: String
+) = CircularLoader(
+    modifier = modifier,
+    strokeWidth = strokeWidth,
+    arcLength = arcLength,
+    color = color,
+    durationMillis = duration.inWholeMilliseconds.toInt()
+) {
+    Text(
+        text = message,
+        color = color.foreground,
+        textAlign = TextAlign.Center
+    )
 }
